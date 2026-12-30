@@ -1,8 +1,8 @@
-"""Microphone capture and Google Web Speech recognition."""
+"""Microphone capture and the voice input turn."""
 
 from typing import Optional
 
-from talkgpt.errors import ConfigError, ProviderError
+from talkgpt.errors import ConfigError
 from talkgpt.providers.base import AudioClip, AudioSource, Listener, SpeechToText
 
 INSTALL_HINT = 'Voice support is not installed. Run: pip install -e ".[voice]"'
@@ -43,24 +43,6 @@ class MicrophoneSource(AudioSource):
             except self._sr.WaitTimeoutError:
                 return None
         return AudioClip(audio.frame_data, audio.sample_rate, audio.sample_width)
-
-
-class GoogleSpeechToText(SpeechToText):
-    """Uses the free Google Web Speech endpoint. Suitable for development only."""
-
-    def __init__(self, language: str) -> None:
-        self._sr = _speech_recognition()
-        self._recognizer = self._sr.Recognizer()
-        self._language = language
-
-    def transcribe(self, audio: AudioClip) -> Optional[str]:
-        data = self._sr.AudioData(audio.data, audio.sample_rate, audio.sample_width)
-        try:
-            return self._recognizer.recognize_google(data, language=self._language)
-        except self._sr.UnknownValueError:
-            return None
-        except self._sr.RequestError as error:
-            raise ProviderError(f"Speech recognition failed: {error}") from error
 
 
 class VoiceListener(Listener):

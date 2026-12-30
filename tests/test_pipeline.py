@@ -49,10 +49,24 @@ def test_joins_chunks_and_remembers_turns():
     assert model.requests[1] == ["sys", "hi", "Hello", "again"]
 
 
+def test_speaks_each_sentence_and_remembers_the_whole_reply():
+    model, speaker = FakeModel(["One. Tw", "o."], ["ok"]), RecordingSpeaker()
+    assistant(ScriptedListener("a", "b"), model, speaker).run()
+    assert speaker.spoken == ["One.", "Two.", "ok"]
+    assert model.requests[1] == ["sys", "a", "One. Two.", "b"]
+
+
 def test_exit_phrase_stops_without_calling_model():
     model = FakeModel()
     assistant(ScriptedListener("Goodbye.", "hi"), model, RecordingSpeaker()).run()
     assert model.requests == []
+
+
+@pytest.mark.parametrize("phrase", ["reset", "Start over.", "New conversation!"])
+def test_reset_phrase_clears_history(phrase):
+    model = FakeModel(["1"], ["2"])
+    assistant(ScriptedListener("a", phrase, "b"), model, RecordingSpeaker()).run()
+    assert model.requests[1] == ["sys", "b"]
 
 
 def test_once_handles_a_single_utterance():

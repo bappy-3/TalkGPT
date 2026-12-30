@@ -1,20 +1,21 @@
 # TalkGPT
 
-**An open, modular voice-to-voice AI assistant. Speak, and it answers out loud.**
+**An open-source voice-to-voice AI that runs on your own machine. Speak, and it answers out loud.**
 
 [![CI](https://github.com/bappy-3/TalkGPT/actions/workflows/ci.yml/badge.svg)](https://github.com/bappy-3/TalkGPT/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 
-TalkGPT connects speech recognition, a language model and speech synthesis into
-a spoken conversation. Each stage sits behind a small interface, so you can swap
-the recognizer, the model or the voice without touching the rest.
+TalkGPT connects speech recognition, an open language model and speech synthesis
+into a spoken conversation. No account or API key is needed. Each stage sits
+behind a small interface, so you can swap the recognizer, the model or the voice
+without touching the rest.
 
 The goal is a voice assistant you can read, run and reshape: from today's simple
-turn-taking loop to streaming, interruptible, fully local speech-to-speech.
+turn-taking loop to streaming, interruptible speech-to-speech.
 
-> **Project status: alpha.** The turn-based voice loop works. Streaming,
-> barge-in and native speech-to-speech are [planned](docs/roadmap.md), not built.
+> **Project status: alpha.** The turn-based voice loop works.
+> Barge-in and native speech-to-speech are [planned](docs/roadmap.md), not built.
 
 ## How it works
 
@@ -30,26 +31,31 @@ turn-taking loop to streaming, interruptible, fully local speech-to-speech.
 |---|---|
 | Multi-turn spoken conversation with short-term memory | Available |
 | Text mode, no audio hardware needed | Available |
-| OpenAI and OpenAI-compatible model servers | Available |
+| Offline speech recognition with Whisper | Available |
+| Open models through Ollama, llama.cpp, vLLM and similar | Available |
 | Configurable language, model, voice speed and persona | Available |
 | Provider plugins through Python entry points | Available |
-| Token and sentence streaming | Planned (interface ready) |
+| Streamed replies, spoken sentence by sentence | Available |
 | Interrupting the assistant (barge-in) | Planned (interface ready) |
 | Native realtime speech-to-speech | Planned (draft interface) |
-| Offline speech recognition and local models | Planned |
+| Open-source neural voices | Planned |
 | Wake word, tool calling, web UI | Planned |
 
 ## Quick start
 
-You need Python 3.9 or newer and an [OpenAI API key](https://platform.openai.com/api-keys)
-(or a compatible server).
+You need Python 3.9 or newer and a model server. The default is
+[Ollama](https://ollama.com): install it, then download a model.
+
+```bash
+ollama pull llama3.2
+```
 
 Voice mode needs PortAudio:
 
 | OS | Command |
 |---|---|
 | macOS | `brew install portaudio` |
-| Debian / Ubuntu | `sudo apt install portaudio19-dev espeak-ng flac` |
+| Debian / Ubuntu | `sudo apt install portaudio19-dev espeak-ng` |
 | Windows | nothing extra |
 
 ```bash
@@ -58,9 +64,11 @@ cd TalkGPT
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[voice]"
-cp .env.example .env             # then add your OPENAI_API_KEY
 talkgpt
 ```
+
+If pip tries to compile `av` and fails, which can happen on older systems, run
+`pip install --prefer-binary -e ".[voice]"`.
 
 No microphone? Install with `pip install -e .` and run `talkgpt --text`.
 
@@ -74,17 +82,21 @@ talkgpt --language bn-BD     # recognize another language
 talkgpt --model MODEL_NAME   # choose the language model
 ```
 
-Say or type "exit" to finish. All settings are listed in [.env.example](.env.example).
+Say or type "exit" to finish, or "reset" to clear the conversation memory. All settings are listed in [.env.example](.env.example); copy it to `.env` to change them.
 
 How well a language other than English works depends on the recognizer, the model
 and the voices installed on your system.
 
 ## Privacy
 
-In voice mode your recorded audio is sent to Google's Web Speech service, and the
-transcript and recent history are sent to your model provider. Speech output is
-generated on your machine. Do not use it for sensitive conversations. The Google
-endpoint used here is meant for development, not production.
+With the default settings, speech recognition, the model and speech output all run
+on your machine. The network is used to download models the first time. If you
+point `TALKGPT_BASE_URL` at a remote server, your transcripts and recent history
+are sent there.
+
+Model weights have their own licenses. Check the license of the model you choose.
+Voices come from your operating system, and on macOS and Windows they are not
+open source.
 
 ## Project layout
 
@@ -110,5 +122,3 @@ as described in [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](LICENSE) © 2023 Al Mustafiz Bappy
-
-TalkGPT is an independent project and is not affiliated with OpenAI.
