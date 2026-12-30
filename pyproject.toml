@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "talkgpt"
 version = "0.1.0"
-description = "Modular, provider-agnostic voice-to-voice AI assistant"
+description = "Open-source voice-to-voice AI assistant that runs on your own machine"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
@@ -19,7 +19,6 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "openai>=1.40",
     "python-dotenv>=1.0",
 ]
 
@@ -28,6 +27,7 @@ voice = [
     "SpeechRecognition>=3.10",
     "PyAudio>=0.2.13",
     "pyttsx3>=2.98",
+    "faster-whisper>=1.0",
 ]
 dev = [
     "pytest>=7",

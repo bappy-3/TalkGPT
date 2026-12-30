@@ -3,17 +3,18 @@
 ## Principles
 
 1. The pipeline depends on interfaces, never on a vendor SDK.
-2. Optional hardware and packages are imported only when used.
-3. Tests run without network, keys or audio devices.
+2. The defaults run locally with open models.
+3. Optional hardware and packages are imported only when used.
+4. Tests run without network, keys or audio devices.
 
 ## Components
 
 | Part | Interface | Built-in implementation |
 |---|---|---|
 | Capture | `AudioSource.record()` | `MicrophoneSource` |
-| Recognition | `SpeechToText.transcribe()` | `GoogleSpeechToText` |
+| Recognition | `SpeechToText.transcribe()` | `WhisperSpeechToText` |
 | Input turn | `Listener.listen()` | `VoiceListener`, `ConsoleListener` |
-| Reply | `LanguageModel.stream_reply()` | `OpenAIChatModel` |
+| Reply | `LanguageModel.stream_reply()` | `ChatServerModel` |
 | Output | `Speaker.speak()` / `stop()` | `SystemSpeaker`, `SilentSpeaker` |
 
 Interfaces are in `src/talkgpt/providers/base.py`. `cli.py` is the only place that
@@ -36,7 +37,7 @@ failures. The loop reports a `ProviderError` and carries on.
 
 ## Where future work plugs in
 
-- **Streaming:** `stream_reply` already returns an iterator. The OpenAI provider
+- **Streaming:** `stream_reply` already returns an iterator. The built-in provider
   yields one chunk today; the pipeline will need to split chunks into sentences.
 - **Barge-in:** `Speaker.stop()` exists. It also needs concurrent capture, voice
   activity detection and echo cancellation.

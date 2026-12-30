@@ -14,16 +14,16 @@ from talkgpt.errors import ConfigError
 Factory = Callable[[Settings], Any]
 
 
-def _google_stt(settings: Settings):
-    from talkgpt.providers.voice import GoogleSpeechToText
+def _whisper_stt(settings: Settings):
+    from talkgpt.providers.whisper_stt import WhisperSpeechToText
 
-    return GoogleSpeechToText(settings.language)
+    return WhisperSpeechToText(settings.stt_model, settings.language)
 
 
-def _openai_llm(settings: Settings):
-    from talkgpt.providers.openai_llm import OpenAIChatModel
+def _local_llm(settings: Settings):
+    from talkgpt.providers.chat_server import ChatServerModel
 
-    return OpenAIChatModel(settings.model, settings.reasoning_effort)
+    return ChatServerModel(settings.model, settings.base_url, settings.api_key)
 
 
 def _system_tts(settings: Settings):
@@ -33,8 +33,8 @@ def _system_tts(settings: Settings):
 
 
 BUILTIN: dict[str, dict[str, Factory]] = {
-    "stt": {"google": _google_stt},
-    "llm": {"openai": _openai_llm},
+    "stt": {"whisper": _whisper_stt},
+    "llm": {"local": _local_llm},
     "tts": {"system": _system_tts},
 }
 

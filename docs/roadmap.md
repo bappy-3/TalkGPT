@@ -4,8 +4,7 @@ Nothing below is built yet. Open an issue before starting a large item.
 
 ## 0.2: lower latency
 - Stream model tokens and speak sentence by sentence
-- Offline speech recognition (for example faster-whisper)
-- Neural text-to-speech providers
+- Open-source neural voices (for example Piper)
 
 ## 0.3: natural conversation
 - Voice activity detection
@@ -20,4 +19,4 @@ Nothing below is built yet. Open an issue before starting a large item.
 - Tool calling
 - Persistent memory
 - Web interface
-- Fully local mode with no data leaving the machine
+- Fully offline setup with pre-downloaded models

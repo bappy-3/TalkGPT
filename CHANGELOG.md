@@ -10,5 +10,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests, CI, documentation and MIT license
 
 ### Changed
-- Replaced the retired Completions API and `davinci` model with Chat Completions
-- The API key is read from the environment instead of the source code
+- Replies come from an open model on a local server (Ollama by default)
+- Speech is recognized on your machine with Whisper
+- No account, API key or vendor SDK is required

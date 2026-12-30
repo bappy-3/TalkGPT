@@ -15,11 +15,13 @@ DEFAULT_SYSTEM_PROMPT = (
 
 @dataclass(frozen=True)
 class Settings:
-    stt: str = "google"
-    llm: str = "openai"
+    stt: str = "whisper"
+    llm: str = "local"
     tts: str = "system"
-    model: str = "gpt-6-luna"
-    reasoning_effort: str = "none"
+    model: str = "llama3.2"
+    base_url: str = "http://localhost:11434/v1"
+    api_key: str = ""
+    stt_model: str = "base"
     system_prompt: str = DEFAULT_SYSTEM_PROMPT
     language: str = "en-US"
     speech_rate: int = 180
