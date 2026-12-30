@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "openai>=1.40",
+    "openai>=3.76.1",
     "python-dotenv>=1.0",
 ]
 
