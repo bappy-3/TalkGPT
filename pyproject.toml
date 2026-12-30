@@ -31,7 +31,7 @@ voice = [
 ]
 dev = [
     "pytest>=7",
-    "ruff>=0.6",
+    "ruff>=0.17.8",
 ]
 
 [project.scripts]
