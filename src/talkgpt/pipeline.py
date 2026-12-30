@@ -9,6 +9,7 @@ from talkgpt.providers.base import LanguageModel, Listener, Speaker
 from talkgpt.sentences import split_sentences
 
 EXIT_PHRASES = frozenset({"exit", "quit", "stop", "goodbye", "good bye"})
+RESET_PHRASES = frozenset({"reset", "new conversation", "start over"})
 
 
 def _collect(chunks: Iterable[str], into: list[str]) -> Iterator[str]:
@@ -61,10 +62,15 @@ class VoiceAssistant:
                 text = self._listener.listen()
                 if text is None:
                     self._log("Sorry, I didn't catch that.")
-                elif text.strip().lower().rstrip(".!") in EXIT_PHRASES:
-                    return
                 else:
-                    self.respond(text)
+                    command = text.strip().lower().rstrip(".!")
+                    if command in EXIT_PHRASES:
+                        return
+                    if command in RESET_PHRASES:
+                        self._conversation.clear()
+                        self._log("Conversation cleared.")
+                    else:
+                        self.respond(text)
             except EndOfInput:
                 return
             except ProviderError as error:

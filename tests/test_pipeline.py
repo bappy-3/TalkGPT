@@ -62,6 +62,13 @@ def test_exit_phrase_stops_without_calling_model():
     assert model.requests == []
 
 
+@pytest.mark.parametrize("phrase", ["reset", "Start over.", "New conversation!"])
+def test_reset_phrase_clears_history(phrase):
+    model = FakeModel(["1"], ["2"])
+    assistant(ScriptedListener("a", phrase, "b"), model, RecordingSpeaker()).run()
+    assert model.requests[1] == ["sys", "b"]
+
+
 def test_once_handles_a_single_utterance():
     speaker = RecordingSpeaker()
     assistant(ScriptedListener("a", "b"), FakeModel(["1"]), speaker).run(once=True)

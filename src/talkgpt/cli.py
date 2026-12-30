@@ -53,7 +53,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         overrides = {"model": args.model, "language": args.language}
         settings = replace(settings, **{k: v for k, v in overrides.items() if v})
         assistant = build_assistant(settings, args.text)
-        print('Say or type "exit" to quit.')
+        print('Say or type "exit" to quit, or "reset" to start over.')
         assistant.run(once=args.once)
     except TalkGPTError as error:
         print(f"Error: {error}", file=sys.stderr)

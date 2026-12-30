@@ -82,7 +82,7 @@ talkgpt --language bn-BD     # recognize another language
 talkgpt --model MODEL_NAME   # choose the language model
 ```
 
-Say or type "exit" to finish. All settings are listed in [.env.example](.env.example); copy it to `.env` to change them.
+Say or type "exit" to finish, or "reset" to clear the conversation memory. All settings are listed in [.env.example](.env.example); copy it to `.env` to change them.
 
 How well a language other than English works depends on the recognizer, the model
 and the voices installed on your system.
