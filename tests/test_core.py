@@ -41,11 +41,17 @@ def test_chat_server_request_and_reply(monkeypatch, api_key):
 
     def urlopen(request, timeout):
         seen.append(request)
-        return io.BytesIO(b'{"choices": [{"message": {"content": "hey"}}]}')
+        return io.BytesIO(
+            b'data: {"choices": [{"delta": {"role": "assistant"}}]}\n\n'
+            b'data: {"choices": [{"delta": {"content": "he"}}]}\n\n'
+            b'data: {"choices": [{"delta": {"content": "y"}, "finish_reason": "stop"}]}\n\n'
+            b'data: {"choices": []}\n\n'
+            b"data: [DONE]\n\n"
+        )
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     model = ChatServerModel("m", "http://host/v1/", api_key)
-    assert list(model.stream_reply([Message("user", "hi")])) == ["hey"]
+    assert list(model.stream_reply([Message("user", "hi")])) == ["he", "y"]
     assert seen[0].full_url == "http://host/v1/chat/completions"
     assert json.loads(seen[0].data)["messages"] == [{"role": "user", "content": "hi"}]
     assert seen[0].get_header("Authorization") == (f"Bearer {api_key}" if api_key else None)
@@ -56,7 +62,9 @@ def test_chat_server_request_and_reply(monkeypatch, api_key):
     [
         (urllib.error.URLError("refused"), "Is it running"),
         (urllib.error.HTTPError("u", 404, "", {}, io.BytesIO(b"no model")), "404: no model"),
-        (b"not json", "unexpected response"),
+        (b"not an event stream", "unexpected response"),
+        (b"data: not json\n", "unexpected response"),
+        (b'data: {"choices": [{"delta": {"content": "cut"}}]}\n', "incomplete stream"),
     ],
 )
 def test_chat_server_errors(monkeypatch, outcome, message):

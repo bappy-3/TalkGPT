@@ -1,12 +1,20 @@
 """The turn loop. It depends only on the interfaces in ``providers.base``."""
 
+from collections.abc import Iterable, Iterator
 from typing import Callable, Optional
 
 from talkgpt.conversation import Conversation
 from talkgpt.errors import EndOfInput, ProviderError
 from talkgpt.providers.base import LanguageModel, Listener, Speaker
+from talkgpt.sentences import split_sentences
 
 EXIT_PHRASES = frozenset({"exit", "quit", "stop", "goodbye", "good bye"})
+
+
+def _collect(chunks: Iterable[str], into: list[str]) -> Iterator[str]:
+    for chunk in chunks:
+        into.append(chunk)
+        yield chunk
 
 
 class VoiceAssistant:
@@ -25,15 +33,22 @@ class VoiceAssistant:
         self._log = log
 
     def respond(self, user_text: str) -> Optional[str]:
-        """Generate, speak and remember the reply to one user utterance."""
+        """Answer one utterance, speaking each sentence as soon as it is complete.
+
+        The exchange is remembered only if the whole reply arrives.
+        """
         messages = self._conversation.messages_with(user_text)
-        reply = "".join(self._model.stream_reply(messages)).strip()
+        chunks: list[str] = []
+        prefix = "AI: "
+        for sentence in split_sentences(_collect(self._model.stream_reply(messages), chunks)):
+            self._log(prefix + sentence)
+            prefix = "    "
+            self._speaker.speak(sentence)
+        reply = "".join(chunks).strip()
         if not reply:
             self._log("The model returned an empty reply.")
             return None
-        self._log(f"AI: {reply}")
         self._conversation.add_turn(user_text, reply)
-        self._speaker.speak(reply)
         return reply
 
     def run(self, once: bool = False) -> None:

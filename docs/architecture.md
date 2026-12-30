@@ -24,8 +24,9 @@ wires concrete classes together.
 
 1. The listener returns text, or `None` if nothing usable was heard.
 2. `Conversation` builds the system prompt, recent history and the new message.
-3. The model yields reply chunks.
-4. The reply is recorded and spoken. A failed request leaves history unchanged.
+3. The model streams reply chunks, which `sentences.py` groups into sentences.
+4. Each sentence is spoken as soon as it is complete.
+5. The whole reply is recorded. A failed or cut-off reply leaves history unchanged.
 
 The loop is half-duplex: the microphone is closed while the assistant speaks, so
 it does not hear itself.
@@ -37,8 +38,6 @@ failures. The loop reports a `ProviderError` and carries on.
 
 ## Where future work plugs in
 
-- **Streaming:** `stream_reply` already returns an iterator. The built-in provider
-  yields one chunk today; the pipeline will need to split chunks into sentences.
 - **Barge-in:** `Speaker.stop()` exists. It also needs concurrent capture, voice
   activity detection and echo cancellation.
 - **Speech-to-speech:** `providers/realtime.py` drafts an async session. It needs

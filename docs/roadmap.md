@@ -3,7 +3,6 @@
 Nothing below is built yet. Open an issue before starting a large item.
 
 ## 0.2: lower latency
-- Stream model tokens and speak sentence by sentence
 - Open-source neural voices (for example Piper)
 
 ## 0.3: natural conversation

@@ -14,8 +14,8 @@ without touching the rest.
 The goal is a voice assistant you can read, run and reshape: from today's simple
 turn-taking loop to streaming, interruptible speech-to-speech.
 
-> **Project status: alpha.** The turn-based voice loop works. Streaming,
-> barge-in and native speech-to-speech are [planned](docs/roadmap.md), not built.
+> **Project status: alpha.** The turn-based voice loop works.
+> Barge-in and native speech-to-speech are [planned](docs/roadmap.md), not built.
 
 ## How it works
 
@@ -35,7 +35,7 @@ turn-taking loop to streaming, interruptible speech-to-speech.
 | Open models through Ollama, llama.cpp, vLLM and similar | Available |
 | Configurable language, model, voice speed and persona | Available |
 | Provider plugins through Python entry points | Available |
-| Token and sentence streaming | Planned (interface ready) |
+| Streamed replies, spoken sentence by sentence | Available |
 | Interrupting the assistant (barge-in) | Planned (interface ready) |
 | Native realtime speech-to-speech | Planned (draft interface) |
 | Open-source neural voices | Planned |
