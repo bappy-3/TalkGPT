@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talkgpt"
+version = "0.1.0"
+description = "Modular, provider-agnostic voice-to-voice AI assistant"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Al Mustafiz Bappy" }]
+keywords = ["voice-assistant", "speech-to-speech", "voice-ai", "speech-recognition", "text-to-speech", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "SpeechRecognition>=3.10",
+    "PyAudio>=0.2.13",
+    "pyttsx3>=2.98",
+]
+dev = [
+    "pytest>=7",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+talkgpt = "talkgpt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bappy-3/TalkGPT"
+Issues = "https://github.com/bappy-3/TalkGPT/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
